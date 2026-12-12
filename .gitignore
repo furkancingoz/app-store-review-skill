@@ -1,0 +1,9 @@
+# compiled OCR binary (rebuilt from ocr.swift on first use)
+scripts/ocr
+# python caches
+__pycache__/
+*.pyc
+# your private rejection history
+references/rejection-log.md
+# macOS
+.DS_Store
