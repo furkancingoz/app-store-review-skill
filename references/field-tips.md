@@ -39,6 +39,12 @@ thread, and resubmit with the same build. No new build is needed.
   trial, offer it as a separate plan.
 - **Price prominence:** the amount that will be billed must be the most prominent price;
   do not show a weekly equivalent larger than the annual charge.
+- **Price before purchase:** the billed amount, the trial length, and the amount charged
+  after the trial must be visible *before* the user starts the purchase flow (before they
+  tap Subscribe). Revealing the price only on a final confirmation sheet, or hiding it
+  until the last screen, is a 3.1.2 risk and reads as a dark pattern. A custom paywall that
+  begins a purchase without showing a price anywhere is the clearest case; Apple's own
+  `SubscriptionStoreView` / `StoreView` render the price for you.
 - **Exit offer and back-to-back paywalls:** a grey area; there are 5.6 and 3.1.2 rejection
   examples. Do not open a second offer the instant the paywall closes.
 - **Links:** EULA and Privacy must be both on the paywall and in the description. There

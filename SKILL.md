@@ -2,7 +2,7 @@
 name: app-store-review-check
 description: Audits an iOS app against the App Store Review Guidelines before you submit (binary, permissions, IAP, privacy, store metadata, 4.3/2.1 risk), and builds a response plan when a rejection comes back. Use before submitting, when asked "is this ready for review", "why was this rejected", when an Apple rejection message is pasted, or for 4.3 / 2.1 / 5.x questions.
 license: MIT
-version: 1.0.0
+version: 1.1.0
 ---
 
 # App Store Review Check
@@ -75,7 +75,9 @@ rejections are the best predictor of the next one. Read it before each run.
    - Saturated category (4.3b): do the first launch and first 3 screenshots show your
      distinctive feature? Do the notes have a "What makes it different"?
    - Read the paywall screenshot/code: are price and period, the auto-renew sentence,
-     Restore, Terms and Privacy, and the way to close it all visible?
+     Restore, Terms and Privacy, and the way to close it all visible? Is the price shown
+     *before* the purchase flow (before Subscribe), not only on a final confirmation
+     sheet (3.1.2)?
    - Are the screenshots actually screens from the app (2.3.3)?
    - Do the App Privacy labels match the SDKs (RevenueCat = Purchases + Identifiers)?
    - If there is user content, is there report/block/filter (1.2)?

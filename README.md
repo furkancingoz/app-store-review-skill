@@ -61,7 +61,7 @@ A deterministic, standard-library Python scanner reads your **source tree**, the
 |---|---|---|
 | **Permissions** | 5.1.1 | A protected API is called but the `NS*UsageDescription` key is missing or vague — native **and** cross-platform (React Native, Expo, Flutter packages) |
 | **In-app purchase** | 3.1.1 / 3.1.2 | No Restore Purchases, missing Terms/Privacy links, hard-coded prices, free-trial toggles, paywall with no retry state |
-| **Paywall UX** | 5.6 / 3.1.2 | Close/"continue free" delayed ≥3s, vague "Continue" CTA, price-prominence reminder |
+| **Paywall UX** | 5.6 / 3.1.2 | Close/"continue free" delayed ≥3s, vague "Continue" CTA, price-prominence reminder, price not shown before the purchase flow (hidden-price) |
 | **Accounts** | 5.1.1(v) / 4.8 | Sign-up without in-app account deletion; third-party login without Sign in with Apple |
 | **Privacy** | 5.1.2 | IDFA read without **ATT**; missing **privacy manifest** for required-reason APIs |
 | **Completeness** | 2.1 | Placeholder/`TODO`/"coming soon" strings, IPv4 literals that fail IPv6-only review, demo-account mismatch, thin review notes |

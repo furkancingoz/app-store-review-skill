@@ -50,7 +50,8 @@ rejection message is pasted, or for Guideline 4.3 / 2.1 / 3.1 / 5.x questions.
    without showing the user first.
 4. Add the things the scanner cannot see: is the difference visible in the first launch and
    first 3 screenshots (4.3b)? Are price/period/Restore/Terms/Privacy/close all visible on
-   the paywall? Do App Privacy labels match the SDKs? Is there report/block/filter for user
+   the paywall, and is the price shown before the purchase flow (before Subscribe), not only
+   on a final confirmation sheet (3.1.2)? Do App Privacy labels match the SDKs? Is there report/block/filter for user
    content (1.2)?
 5. Report in order — BLOCKERs (file:line + fix), then WARNINGs, then MANUAL — and call out
    the scanner's false alarms. Apply fixes only if the user asks.

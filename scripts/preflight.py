@@ -18,7 +18,7 @@ usage:
 """
 import argparse, json, os, plistlib, re, subprocess, sys, tempfile, zipfile, urllib.request, hashlib
 
-__version__ = '1.0.0'  # keep in sync with CHANGELOG.md and SKILL.md
+__version__ = '1.1.0'  # keep in sync with CHANGELOG.md and SKILL.md
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 F = []  # (level, area, message)
@@ -168,10 +168,23 @@ def check_source(root, bundle_info):
         for p, t in code.items():
             m = re.search(r'Text\("[^"]*(?<!\\\()[\$€£₺]\s?\d+[.,]\d{2}[^"]*"\)', t)
             if m: add('WARNING', '3.1.2 price', f'{os.path.relpath(p, root)}: hard-coded price {m.group(0)}; prices should come from StoreKit.')
+        # price must be visible before the purchase flow (3.1.2): a custom paywall that
+        # starts a purchase but shows no price anywhere edges toward a hidden-price
+        # rejection. Apple's own SubscriptionStoreView / StoreView / ProductView render
+        # the price themselves, so skip files that use them.
+        PRICE_SHOWN = re.compile(r'displayPrice|localizedPriceString|priceFormatStyle|introductoryPrice|subscriptionPeriod|\.price\b|priceLocale|[\$€£₺]\s?\d', re.I)
+        APPLE_STORE_VIEW = re.compile(r'SubscriptionStoreView|StoreView\(|ProductView\(')
+        STARTS_PURCHASE = re.compile(r'\.purchase\(|Purchases\.shared\.purchase|SKPaymentQueue|purchaseProduct|AppStore\.purchase|product\.purchase')
+        for p, t in code.items():
+            if not re.search(r'paywall|subscri|purchase|upgrade|premium|\bpro\b|unlock', p, re.I): continue
+            if APPLE_STORE_VIEW.search(t): continue
+            if STARTS_PURCHASE.search(t) and not PRICE_SHOWN.search(t):
+                add('WARNING', '3.1.2 hidden price', f'{os.path.relpath(p, root)}: this paywall starts a purchase but shows no price. The billed amount, the trial length and the amount charged after the trial must be visible before the user enters the purchase flow (before they tap Subscribe), not only on a final confirmation screen.')
         for p, t in code.items():
             if re.search(r'Toggle\(', t) and re.search(r'trial', t, re.I) and re.search(r'paywall|purchase|subscri', p + t, re.I):
                 add('BLOCKER', '3.1.2 trial toggle', f'{os.path.relpath(p, root)}: looks like a free-trial on/off toggle on the paywall; Apple has been rejecting these.')
         add('MANUAL', '3.1.2 price prominence', 'Is the amount that will be billed the most prominent price? Do not show the weekly equivalent larger than the actual annual charge.')
+        add('MANUAL', '3.1.2 price before purchase', 'Walk the purchase path: is the price, the trial length, and the amount charged after the trial shown BEFORE the user taps Subscribe? A price revealed only on the final confirmation sheet, or hidden until the last screen, is a 3.1.2 risk.')
         if not re.search(r'retry|try again|offerings.*nil|products.*isEmpty|loadError', allc, re.I):
             add('WARNING', '2.1 paywall', 'If products fail to load (sandbox), the paywall has no visible retry state.')
         add('MANUAL', '3.1 IAP', 'Are the IAPs/subscriptions "Ready to Submit" and attached to this version? Is the Paid Apps agreement active?')

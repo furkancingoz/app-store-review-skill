@@ -9,6 +9,16 @@ read from the latest tag, so tagging keeps it current.
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-12
+
+### Added
+- **Hidden-price check (3.1.2):** the scanner now flags a custom paywall that starts a
+  purchase but shows no price anywhere, and a new `MANUAL` reminder to confirm the price,
+  trial length and post-trial charge are visible *before* the user taps Subscribe — not
+  only on a final confirmation sheet. Apple's own `SubscriptionStoreView` / `StoreView` /
+  `ProductView` are skipped since they render the price themselves. Added to
+  `references/field-tips.md` and the pre-submission checklist.
+
 ## [1.0.0] — 2026-12-12
 
 First public release.
@@ -35,5 +45,6 @@ First public release.
 - References: `guideline-4.3.md`, `field-tips.md` (with OFFICIAL / DOCUMENTED CASE /
   OBSERVED PATTERN / INFERENCE labels), and a `rejection-log.template.md`.
 
-[Unreleased]: https://github.com/furkancingoz/app-store-review-skill/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/furkancingoz/app-store-review-skill/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/furkancingoz/app-store-review-skill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/furkancingoz/app-store-review-skill/releases/tag/v1.0.0
