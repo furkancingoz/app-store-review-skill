@@ -18,6 +18,8 @@ usage:
 """
 import argparse, json, os, plistlib, re, subprocess, sys, tempfile, zipfile, urllib.request, hashlib
 
+__version__ = '1.0.0'  # keep in sync with CHANGELOG.md and SKILL.md
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 F = []  # (level, area, message)
 def add(level, area, msg): F.append((level, area, msg))
@@ -392,13 +394,14 @@ def emit(fmt, fail_on):
     nm = sum(1 for x in seen if x[0] == 'MANUAL')
     if fmt == 'json':
         print(json.dumps({
+            'version': __version__,
             'summary': {'blocker': nb, 'warning': nw, 'manual': nm},
             'findings': [{'level': l, 'guideline': a, 'message': m} for l, a, m in seen],
         }, indent=2, ensure_ascii=False))
     else:
         for lvl, area, msg in seen:
             print(f'{lvl:8} {area:28} {msg}')
-        print(f'\nRESULT: {nb} blocker, {nw} warning, {nm} manual check.')
+        print(f'\nRESULT: {nb} blocker, {nw} warning, {nm} manual check.  (preflight {__version__})')
     threshold = {'never': 99, 'warning': nb + nw, 'blocker': nb}.get(fail_on, nb)
     sys.exit(1 if threshold else 0)
 

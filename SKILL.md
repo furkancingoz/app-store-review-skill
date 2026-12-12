@@ -2,6 +2,7 @@
 name: app-store-review-check
 description: Audits an iOS app against the App Store Review Guidelines before you submit (binary, permissions, IAP, privacy, store metadata, 4.3/2.1 risk), and builds a response plan when a rejection comes back. Use before submitting, when asked "is this ready for review", "why was this rejected", when an Apple rejection message is pasted, or for 4.3 / 2.1 / 5.x questions.
 license: MIT
+version: 1.0.0
 ---
 
 # App Store Review Check

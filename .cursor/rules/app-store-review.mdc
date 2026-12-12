@@ -1,0 +1,31 @@
+---
+description: Audit an iOS/iPadOS app against the App Store Review Guidelines before submitting — permissions, IAP, privacy, store metadata, Guideline 4.3 spam and 2.1 completeness — and plan a response when Apple rejects. Use before submitting, when asked "is this ready for review", or when a rejection message is pasted.
+globs:
+alwaysApply: false
+---
+
+# App Store Review Check (Cursor rule)
+
+A read-only, pre-submission App Store review auditor. Full workflow is in
+[AGENTS.md](mdc:AGENTS.md); Apple guideline details are in
+[references/guideline-4.3.md](mdc:references/guideline-4.3.md) and
+[references/field-tips.md](mdc:references/field-tips.md).
+
+Findings are **signals, not verdicts** — the scan under-reports on purpose, every finding
+cites a guideline, and the submit decision is the user's. Do not obfuscate code, move apps
+between accounts, or resubmit unchanged builds. Source of truth:
+<https://developer.apple.com/app-store/review/guidelines/>.
+
+**Pre-submission audit:**
+```bash
+python3 scripts/preflight.py --project <dir> --app-bundle <X.ipa|X.app> \
+  [--asc-app <APP_ID> --version <1.0>] [--format text|json] [--fail-on blocker]
+python3 scripts/review_notes.py --project <dir> --app-bundle <X.app> --name "<Name>"
+```
+Report BLOCKERs (file:line + fix) first, then WARNINGs, then MANUAL checks; flag false
+alarms. Apply fixes only if the user asks.
+
+**On rejection:** record Apple's message verbatim, choose FIX / CLARIFY / APPEAL / REQUEST
+INTERPRETATION, draft one polite request. If only metadata changed, resubmit the same build.
+
+The scanner is Python 3 standard library only — no install needed.

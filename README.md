@@ -7,6 +7,7 @@
 ### Audit your iOS app against the App Store Review Guidelines **before** you hit Submit — and get a response plan when a rejection comes back.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0A84FF.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/furkancingoz/app-store-review-skill?label=version&color=0A84FF&sort=semver)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-iOS%20%7C%20iPadOS-111.svg)](#)
 [![Claude Code Skill](https://img.shields.io/badge/Claude%20Code-Skill-8A63D2.svg)](https://docs.claude.com/en/docs/claude-code)
 [![Python](https://img.shields.io/badge/python-3.x%20stdlib-3776AB.svg)](#)
@@ -88,9 +89,21 @@ git clone https://github.com/furkancingoz/app-store-review-skill.git \
   ~/.claude/skills/app-store-review-check
 ```
 
-Or drop the folder anywhere and point your agent at `SKILL.md`.
-
 **Requirements:** `python3` (standard library only — no `pip install`). macOS is needed for the screenshot OCR (Apple's Vision framework, compiled from `scripts/ocr.swift` on first use). `Pillow` is optional (enables the Apple Watch icon check). The App Store Connect checks need an `asc`-style CLI signed in and are **skipped** gracefully otherwise.
+
+### Works with your agent
+
+The Python scanner is agent-agnostic. Each coding agent reads its own entrypoint file — all shipped in this repo, all describing the same workflow:
+
+| Agent | Reads | Notes |
+|---|---|---|
+| **Claude Code** | [`SKILL.md`](SKILL.md) | Clone into `~/.claude/skills/app-store-review-check`. From a `CLAUDE.md`, you can also `@AGENTS.md`. |
+| **OpenAI Codex** | [`AGENTS.md`](AGENTS.md) | The [open AGENTS.md standard](https://agents.md). |
+| **Cursor** | [`.cursor/rules/app-store-review.mdc`](.cursor/rules/app-store-review.mdc) or [`AGENTS.md`](AGENTS.md) | The `.mdc` rule gives auto-attach by description. |
+| **GitHub Copilot** | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) | Repo-wide custom instructions. |
+| **Windsurf · Gemini CLI · Amp · Jules · Factory** | [`AGENTS.md`](AGENTS.md) | Anything that supports the AGENTS.md standard. |
+
+For agents that read a file at the **project** root (Codex, Cursor, Copilot), copy `AGENTS.md` (and the `scripts/` + `references/` folders) into the project you're reviewing, or point the agent at this repo directly.
 
 ## Usage
 
@@ -189,9 +202,15 @@ Built by **[@furkancingoz](https://github.com/furkancingoz)** — an indie iOS d
 
 If this skill saved you a review cycle, a ⭐ on the repo genuinely helps others find it.
 
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org). Every update ships with a bumped version and a git tag (`vX.Y.Z`); the version badge above reads the latest tag, so it stays current automatically. See the [CHANGELOG](CHANGELOG.md) for what changed in each release, and run the scanner to see its own version in the output footer.
+
 ## Contributing
 
 Issues and PRs welcome. Good first contributions: a new guideline check with a documented rejection behind it, another cross-platform permission package, or a locale for the metadata word lists. Keep every check **read-only** and prefer a missed heuristic over a noisy false accusation.
+
+**Release ritual** (every user-facing change): bump the version in three places that must stay in sync — `__version__` in `scripts/preflight.py`, `version:` in `SKILL.md`, and a new entry in `CHANGELOG.md` — then tag the commit `vX.Y.Z` and push the tag.
 
 ## License
 
